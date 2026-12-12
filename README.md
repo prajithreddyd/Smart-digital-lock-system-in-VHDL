@@ -105,10 +105,57 @@ gtkwave wave.vcd
 Add your EPWave screenshot here:
 
 ```
-![Waveform](docs/waveform.png)
+<img width="735" height="355" alt="Screenshot 2026-12-13 010638" src="https://github.com/user-attachments/assets/770670a5-6160-4fdc-9478-01336c6dec73" />
+<img width="1897" height="847" alt="Screenshot 2026-12-13 010456" src="https://github.com/user-attachments/assets/b04b2d5b-5609-4c13-94a7-a7f433102551" />
+
 ```
 
-EDA Playground link: _paste your shared link here_
+```mermaid
+flowchart LR
+    subgraph IN[Inputs]
+        K[key 3:0]
+        KV[key_valid]
+        CR[change_req]
+        CLK[clk]
+        RST[rst]
+    end
+
+    subgraph CORE[digital_lock]
+        FSM[FSM<br/>S_ENTRY / S_UNLOCKED<br/>S_LOCKOUT / S_NEWCODE]
+        CODE[Password register<br/>4 x 4 bit]
+        CMP[Digit comparator<br/>user code + master code]
+        CNT[Wrong-attempt counter]
+        TMR[Timers<br/>unlock / lockout / alert]
+        DEC[7-segment decoder]
+    end
+
+    subgraph OUT[Outputs]
+        U[unlock]
+        A[alarm]
+        W[warn]
+        M[master_led]
+        WC[wrong_cnt 1:0]
+        S[seg 6:0]
+    end
+
+    K --> CMP
+    KV --> FSM
+    CR --> FSM
+    CLK --> FSM
+    RST --> FSM
+    CMP --> FSM
+    CODE <--> CMP
+    FSM <--> CODE
+    FSM <--> CNT
+    FSM <--> TMR
+    FSM --> DEC
+    FSM --> U
+    FSM --> A
+    TMR --> W
+    TMR --> M
+    CNT --> WC
+    DEC --> S
+```
 
 ## Notes
 
